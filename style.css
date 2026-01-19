@@ -1,0 +1,1338 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: #181733;
+}
+
+/* .........................foglnavbar............................ */
+
+/* bar */
+#carouselExample {
+  height: 40px;
+  background: linear-gradient(140deg, #e0004d, #2f2bd6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 12px;
+  font: 600 14px/1.2 system-ui, Arial;
+  width: auto;
+}
+
+/* hide radios */
+#carouselExample .c-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* inner track */
+#carouselExample .carousel-inner {
+  height: 100%;
+  display: flex;
+  width: 300%; /* 3 items */
+  transition: transform 0.4s ease;
+}
+
+#carouselExample .carousel-item {
+  flex: 0 0 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* text */
+#carouselExample .msg {
+  margin: 0;
+  max-width: min(900px, 70vw);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* move slides (CSS-only) */
+#c1:checked ~ .carousel-inner {
+  transform: translateX(0%);
+}
+#c2:checked ~ .carousel-inner {
+  transform: translateX(-100%);
+}
+#c3:checked ~ .carousel-inner {
+  transform: translateX(-200%);
+}
+
+/* controls base */
+#carouselExample .carousel-control-prev,
+#carouselExample .carousel-control-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+#carouselExample .carousel-control-prev {
+  left: 12px;
+}
+#carouselExample .carousel-control-next {
+  right: 12px;
+}
+
+/* draw arrows */
+#carouselExample .carousel-control-prev-icon::before {
+  content: "‹";
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+}
+#carouselExample .carousel-control-next-icon::before {
+  content: "›";
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+}
+
+/* hide "Previous/Next" text accessibly */
+#carouselExample .visually-hidden {
+  position: absolute !important;
+
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* show only correct prev/next pair حسب السلايد */
+#carouselExample .p1,
+#carouselExample .p2,
+#carouselExample .p3,
+#carouselExample .n1,
+#carouselExample .n2,
+#carouselExample .n3 {
+  display: none;
+}
+
+#c1:checked ~ .p1,
+#c1:checked ~ .n1 {
+  display: grid;
+}
+#c2:checked ~ .p2,
+#c2:checked ~ .n2 {
+  display: grid;
+}
+#c3:checked ~ .p3,
+#c3:checked ~ .n3 {
+  display: grid;
+}
+
+/* ..........................navbar.......................... */
+
+.navbar {
+  background-color: #181733;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+}
+.navbar ul {
+  display: flex;
+  justify-content: space-around;
+  width: 350px;
+  align-items: center;
+  list-style: none;
+  font-family: system-ui, Arial;
+}
+.navbar li a {
+  text-decoration: none;
+  color: white;
+}
+.navbar li a:hover {
+  color: #fcb91d;
+}
+#bag {
+  width: 23px;
+  height: 23px;
+  cursor: pointer;
+}
+
+.navicons {
+  display: flex;
+  justify-content: space-between;
+  width: 120px;
+}
+
+/* ..............section1 kits......... */
+
+.kitsmainimg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 800px;
+  background: url(barca.png);
+  background-size: cover;
+}
+
+.kitsmainimg span {
+  color: #181733;
+
+  font-size: 45px;
+  font-weight: bolder;
+  padding-top: 120px;
+  padding-bottom: 20px;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  cursor: pointer;
+}
+.btnshop {
+  border: 0;
+  border-radius: 10px;
+  background-color: #fbc43f;
+  color: #181733;
+  text-align: center;
+  align-items: center;
+  width: 140px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btnshop:hover {
+  background-color: #fcb91d;
+}
+
+.kitsfcb {
+  margin: 0px 22.5px;
+}
+.kitsfcb ul {
+  display: flex;
+  width: 100%;
+}
+.kitsfcb li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 196px;
+  height: 380px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: lighter;
+  color: white;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}
+.kitsfcb li p {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.kitsfcb li:hover p {
+  text-decoration: underline;
+}
+.imgbo {
+  overflow: hidden;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.kitsfcb li img {
+  width: 250px;
+  height: 300px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  transform-origin: center;
+}
+.kitsfcb li:hover .imgbo img {
+  transform: scale(1.04);
+}
+
+/* ..............section2 make your jersey......... */
+
+.containerr {
+  height: 900px;
+  background-color: #1e1d38;
+  display: flex;
+  padding: 30px 30px;
+  align-items: center;
+  margin: 50px 0px 80px 0px;
+  font-family: Arial, sans-serif;
+  justify-content: center;
+}
+.jerseypic {
+  display: flex;
+  justify-content: space-between;
+  width: 550px;
+  align-items: center;
+}
+.jerseypic ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  justify-content: space-between;
+  height: 720px;
+  width: 150px;
+  align-items: center;
+}
+.jerseypic li {
+  width: 120px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  justify-content: center;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+}
+
+.jerseypic li img {
+  width: 100px;
+  height: 120px;
+  cursor: pointer;
+  object-fit: cover;
+}
+.jerseypic li:hover {
+  border-image: linear-gradient(
+      90deg,
+      transparent,
+      #e0004d,
+      #2f2bd6,
+      transparent
+    )
+    1;
+}
+
+#homeprincipal {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+#homeprincipal img {
+  padding: 8px;
+  border: 2px solid;
+  cursor: pointer;
+  border-image: linear-gradient(
+      90deg,
+      transparent,
+      #e0004d,
+      #2f2bd6,
+      transparent
+    )
+    1;
+}
+
+.picclose {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 730px;
+}
+
+#mainkitpic img {
+  width: 400px;
+  height: 500px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  transform-origin: center;
+}
+#mainkitpic:hover .hoprincipal img {
+  transform: scale(1.04);
+}
+.hoprincipal {
+  overflow: hidden;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+#underkitpic img {
+  width: 400px;
+  height: 200px;
+}
+
+.descriptionjersy {
+  display: flex;
+  flex-direction: column;
+  background-color: #181733;
+  height: 820px;
+  border-radius: 10px;
+  padding: 30px;
+  margin-left: 30px;
+}
+.selection h1 {
+  color: #fcb91d;
+  font-size: 40px;
+  margin-bottom: 15px;
+  font-weight: bolder;
+}
+#titrehome {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+#prix {
+  color: #fff;
+  font-size: 17.3px;
+  font-weight: 500;
+}
+.prixcontain {
+  display: flex;
+  justify-content: space-between;
+  width: 175px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.prixcontain p {
+  font-size: 11px;
+  color: #b8b1a1;
+}
+.perselect {
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 12px;
+}
+#selectedjer {
+  border: 2px #fff solid;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+#selectedjer img {
+  padding: 8px;
+  border-color: #fff;
+}
+
+.selection li {
+  width: 100px;
+  height: 120px;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.selection ul {
+  display: flex;
+  justify-content: space-between;
+  width: 420px;
+  list-style: none;
+  margin-bottom: 25px;
+  align-items: center;
+}
+.selection li img {
+  width: 80px;
+  height: 100px;
+  cursor: pointer;
+  padding: 8px;
+  object-fit: cover;
+}
+.selection li:not(#selectedjer):hover {
+  border-color: #fff;
+}
+.sizeselect ul {
+  display: flex;
+  justify-content: space-between;
+  width: 500px;
+  list-style: none;
+  margin-bottom: 25px;
+}
+.sizeselect li {
+  border: 2px #690222 solid;
+  width: 68px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+.sizeselect li:hover {
+  background-color: #690222;
+}
+
+#szselected {
+  background-color: #690222;
+}
+.sizeselect span {
+  display: flex;
+  justify-content: space-between;
+  width: 500px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.sizeselect span p {
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+}
+#sizeguide {
+  text-decoration: underline;
+  font-size: 12px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.personselect ul {
+  display: flex;
+  justify-content: space-between;
+  width: 500px;
+  list-style: none;
+  margin-bottom: 25px;
+}
+.personselect li {
+  border: 2px #690222 solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  width: 153px;
+  height: 100px;
+}
+#prslected {
+  background-color: #690222;
+}
+
+.personselect li:hover {
+  background-color: #690222;
+}
+
+#logoslected {
+  background-color: #690222;
+}
+
+.personselect li img {
+  width: 30px;
+  height: 30px;
+}
+.gras {
+  font-size: 16px;
+  font-weight: bold;
+}
+.card {
+  background-color: #fcb91d;
+  width: 500px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  color: #131229;
+  font-weight: bold;
+  cursor: pointer;
+}
+.card:hover {
+  background-color: #fff;
+}
+
+/* ..............section hr......... */
+
+.sec3 h1 {
+  background: linear-gradient(90deg, #e0004d, #2f2bd6, #e0004d, #2f2bd6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 108.5px;
+  font-family: Arial, sans-serif;
+  margin: 20px 0px;
+}
+.sec3 hr {
+  border: none;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e0004d,
+    #2f2bd6,
+    #e0004d,
+    #2f2bd6,
+    transparent
+  );
+}
+
+/* ..............section shop by player......... */
+
+.sec4 {
+  background-color: #1b1a36;
+  margin: 80px 30px;
+  border-radius: 8px;
+}
+
+.players ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0px 22.5px;
+}
+.players li {
+  display: flex;
+  align-items: center;
+  background-color: #690222;
+  margin: 7.5px;
+  color: white;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  width: 264px;
+  justify-content: space-between;
+  padding: 15px;
+  height: 70px;
+  font-size: 15px;
+}
+.players li:hover {
+  transform: translateY(-2px);
+}
+.players li .spa {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 60px;
+}
+
+.players li img {
+  width: 50px;
+  height: 50px;
+}
+.listetb {
+  display: flex;
+}
+.imgplyr {
+  margin-right: 15px;
+}
+.nom {
+  font-weight: bold;
+  font-size: 18.3px;
+}
+#showmore {
+  display: flex;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 19px;
+  border: 5px #690222 solid;
+  background-color: #1e1d38;
+  width: 254px;
+  height: 60px;
+  color: #fbc43f;
+  margin-bottom: 30px;
+}
+
+#line1 {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px 23.8px 20px 30px;
+  align-items: center;
+}
+#line1 p {
+  color: #fbc43f;
+  font-weight: bold;
+  font-size: 40px;
+  font-family: Arial, sans-serif;
+}
+.pick {
+  display: flex;
+  justify-content: space-around;
+  width: 300px;
+  color: #fbc43f;
+  font-size: 20px;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}
+.pik {
+  padding: 10px;
+}
+.pik:hover {
+  background-color: #fbc43f;
+  color: #1e1d38;
+  cursor: pointer;
+  padding: 10px;
+}
+#pman {
+  background-color: #fbc43f;
+  color: #1e1d38;
+  cursor: pointer;
+  padding: 10px;
+}
+
+/* .................section5 momrable..................... */
+
+.sec5 {
+  height: 850px;
+  width: 100%;
+  background-color: #1e1d38;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  margin-bottom: 100px;
+}
+
+.minisec5 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 950px;
+}
+
+.bxl-slider {
+  max-width: 620px;
+  width: 100%;
+  height: 750px;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  margin: 20px auto;
+  background: #0b0f1a;
+}
+
+.bxl-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bxl-track {
+  height: 100%;
+  display: flex;
+  width: 300%;
+  transition: transform 0.5s ease;
+}
+
+.bxl-slide {
+  flex: 0 0 100%;
+  height: 1500px;
+}
+
+.bxl-slide img {
+  width: 620px;
+  height: 750px;
+  object-fit: cover;
+  display: block;
+}
+
+#bxl-1:checked ~ .bxl-track {
+  transform: translateX(0%);
+}
+#bxl-2:checked ~ .bxl-track {
+  transform: translateX(-100%);
+}
+#bxl-3:checked ~ .bxl-track {
+  transform: translateX(-200%);
+}
+
+.bxl-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.bxl-prev {
+  left: 12px;
+}
+.bxl-next {
+  right: 12px;
+}
+
+.bxl-arrow:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.p1,
+.p2,
+.p3,
+.n1,
+.n2,
+.n3 {
+  display: none;
+}
+
+#bxl-1:checked ~ .p1,
+#bxl-1:checked ~ .n1 {
+  display: grid;
+}
+#bxl-2:checked ~ .p2,
+#bxl-2:checked ~ .n2 {
+  display: grid;
+}
+#bxl-3:checked ~ .p3,
+#bxl-3:checked ~ .n3 {
+  display: grid;
+}
+
+.bxl-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.bxl-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+#bxl-1:checked ~ .bxl-dots label[for="bxl-1"],
+#bxl-2:checked ~ .bxl-dots label[for="bxl-2"],
+#bxl-3:checked ~ .bxl-dots label[for="bxl-3"] {
+  background: #fff;
+}
+
+.memo {
+  color: #fff;
+  font-size: 30px;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 150px;
+}
+.memo p {
+  font-weight: bold;
+  font-size: 45px;
+}
+.memo span {
+  display: flex;
+  justify-content: space-between;
+  width: 200px;
+  align-items: center;
+  font-size: 20px;
+}
+.memo span p {
+  font-weight: 600;
+  font-size: 20px;
+}
+.shopnoww {
+  border: 0;
+  border-radius: 10px;
+  background-color: #fbc43f;
+  color: #181733;
+  text-align: center;
+  align-items: center;
+  width: 140px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.shopnoww:hover {
+  background-color: #fcb91d;
+}
+
+/* ..............footer......... */
+
+.logo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 700px;
+}
+.logo p {
+  color: #fcb91d;
+  font-size: 25px;
+}
+.logo img {
+  width: 150px;
+  height: 150px;
+}
+footer {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+.visca {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100px;
+}
+.log h1 {
+  font-size: clamp(60px, 11vw, 160px);
+  max-width: 1200px;
+  width: 100%;
+  font-weight: bold;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin-top: 60px;
+  margin-bottom: 80px;
+  cursor: pointer;
+}
+.log h1:hover {
+  background: linear-gradient(90deg, #2f2bd6, #e0004d, #2f2bd6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fotdescrip {
+  max-width: 350px;
+  width: 100%;
+  height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+.fotdescrip h3 {
+  color: #80022a;
+}
+.fotdescrip h4 {
+  font-family: "Times New Roman", Times, serif;
+}
+.fulldescrip {
+  display: flex;
+  justify-content: space-around;
+  max-width: 1320px;
+  width: 100%;
+  margin-bottom: 80px;
+}
+
+.purshase h3 {
+  color: #80022a;
+  font-family: Arial, sans-serif;
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+.purshase p {
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.purshase p:hover {
+  color: #80022a;
+  font-family: Arial, sans-serif;
+  margin-bottom: 10px;
+}
+
+.finalline {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1185px;
+  width: 100%;
+  color: #fff;
+}
+.finalline img {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.finalline span {
+  display: flex;
+  justify-content: space-between;
+  width: 200px;
+}
+
+/* ........................media........................... */
+
+/* .............1300............... */
+
+@media (max-width: 1300px) {
+  .kitsfcb ul {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* .............1140............... */
+
+@media (max-width: 1140px) {
+  .kitsmainimg {
+    height: 500px;
+    background-position: center;
+  }
+
+  .kitsfcb li {
+    width: 45%;
+  }
+
+  .containerr {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .jerseypic {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .descriptionjersy {
+    margin-left: 0;
+    width: 100%;
+    align-items: center;
+  }
+
+  .minisec5 {
+    flex-direction: column;
+    width: 100%;
+    gap: 40px;
+  }
+
+  .bxl-slider {
+    width: 90%;
+    height: 760px;
+  }
+  .sec5 {
+    height: 1050px;
+  }
+}
+
+/* .............768............... */
+
+@media (max-width: 768px) {
+  .kitsmainimg {
+    height: 500px;
+    background-position: center;
+  }
+
+  .kitsmainimg span {
+    font-size: 30px;
+    text-align: center;
+  }
+
+  #line1 {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .pick {
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .players li {
+    width: 100%;
+  }
+
+  .logo {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .fulldescrip {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .finalline {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+  #showmore {
+    width: 100%;
+  }
+
+  .navbar {
+    padding: 12px 15px;
+  }
+  .navbar ul {
+    font-size: 15px;
+    width: 250px;
+  }
+
+  #bag {
+    width: 18px;
+    height: 18px;
+  }
+  .navicons {
+    width: 90px;
+  }
+  .navbar img {
+    width: 100px;
+    height: 50px;
+  }
+}
+
+/* .............600............... */
+
+@media (max-width: 600px) {
+  .kitsmainimg {
+    height: 500px;
+    background-position: center;
+  }
+
+  .kitsmainimg span {
+    font-size: 30px;
+    text-align: center;
+  }
+
+  .containerr {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+    margin-bottom: 40px;
+  }
+
+  .jerseypic {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .jerseypic ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: auto;
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .jerseypic li,
+  #homeprincipal {
+    width: 70px;
+  }
+
+  .jerseypic li img,
+  #homeprincipal img {
+    width: 100%;
+    height: auto;
+  }
+
+  .picclose {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: auto;
+  }
+  #mainkitpic,
+  #underkitpic {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  #mainkitpic img {
+    width: 90%;
+    height: auto;
+  }
+
+  #underkitpic img {
+    width: 90%;
+    max-height: 160px;
+  }
+
+  .descriptionjersy {
+    margin-left: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .selection ul {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sizeselect span,
+  .sizeselect ul {
+    width: 100%;
+  }
+
+  .sizeselect ul {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sizeselect li {
+    width: 60px;
+    height: 45px;
+  }
+
+  .personselect ul {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .personselect li {
+    width: 100%;
+  }
+
+  .card {
+    width: 100%;
+    height: 65px;
+    font-size: 18px;
+  }
+
+  .descriptionjersy {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    padding: 20px 20px;
+  }
+
+  .sec3 h1 {
+    font-size: 45.5px;
+  }
+  .sec4 {
+    margin-top: 40px;
+  }
+}
+
+/* ..............576............ */
+
+@media (max-width: 576px) {
+  .navbar {
+    padding: 12px 15px;
+  }
+  .navbar ul {
+    font-size: 12px;
+    width: 200px;
+  }
+
+  #bag {
+    width: 15px;
+    height: 15px;
+  }
+  .navicons {
+    width: 60px;
+  }
+  .navbar img {
+    width: 80px;
+    height: 30px;
+  }
+
+  .kitsmainimg span {
+    font-size: 24px;
+    padding-top: 80px;
+  }
+
+  .btnshop {
+    width: 120px;
+    height: 45px;
+  }
+
+  .kitsfcb li {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .kitsfcb li img {
+    width: 220px;
+    height: auto;
+  }
+
+  #mainkitpic img {
+    width: 280px;
+    height: auto;
+  }
+
+  #underkitpic img {
+    width: 280px;
+    height: auto;
+  }
+
+  .selection ul,
+  .sizeselect ul,
+  .personselect ul {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .card {
+    width: 100%;
+  }
+}
+
+/* .............562............... */
+
+@media (max-width: 562px) {
+  .sec3 h1 {
+    font-size: 38.5px;
+  }
+}
+
+/* .............552............... */
+
+@media (max-width: 552px) {
+  .jerseypic ul {
+    margin: 0 15px;
+  }
+}
+
+/* .............479............... */
+
+@media (max-width: 479px) {
+  .log h1 {
+    font-size: clamp(40px, 11vw, 160px);
+  }
+  .sec3 h1 {
+    font-size: 28.5px;
+  }
+}
+
+/* ..................398............... */
+
+@media (max-width: 398) {
+  .navbar {
+    padding: 12px 15px;
+  }
+  .navbar ul {
+    font-size: 8px;
+    width: 160px;
+  }
+
+  #bag {
+    width: 12px;
+    height: 12px;
+  }
+  .navicons {
+    width: 40px;
+  }
+  .navbar img {
+    width: 60px;
+    height: 30px;
+  }
+}
